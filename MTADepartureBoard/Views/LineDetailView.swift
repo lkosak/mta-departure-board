@@ -208,6 +208,13 @@ private struct DetailDepartureRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
+            if departure.isExpress {
+                Text("Express")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .fixedSize()
+            }
+
             Text(departure.destination.isEmpty ? departure.line : departure.destination)
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.8))

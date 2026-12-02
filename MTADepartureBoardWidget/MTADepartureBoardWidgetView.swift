@@ -37,6 +37,12 @@ struct MTADepartureBoardWidgetView: View {
                 } else {
                     ForEach(deps) { dep in
                         HStack {
+                            if dep.isExpress {
+                                Text("Express")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(.white)
+                                    .fixedSize()
+                            }
                             if family == .systemMedium {
                                 Text(dep.destination)
                                     .font(.caption)

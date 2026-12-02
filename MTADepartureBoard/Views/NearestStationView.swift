@@ -203,15 +203,22 @@ private struct DirectionDepartures: View {
                 .foregroundStyle(.gray)
                 .frame(width: 10)
 
-            // Each time is quietly its own tap target — no affordance here,
-            // the row is too dense to mark up three of them.
             HStack(spacing: 2) {
                 ForEach(departures.prefix(3)) { dep in
-                    minuteView(dep)
-                        .padding(.vertical, 3)
-                        .padding(.horizontal, 4)
-                        .contentShape(Rectangle())
-                        .onTapGesture { onSelectDeparture(dep) }
+                    HStack(spacing: 2) {
+                        if dep.isExpress {
+                            Text("Exp")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .fixedSize()
+                                .accessibilityLabel("Express")
+                        }
+                        minuteView(dep)
+                    }
+                    .padding(.vertical, 3)
+                    .padding(.horizontal, 4)
+                    .contentShape(Rectangle())
+                    .onTapGesture { onSelectDeparture(dep) }
                 }
             }
 

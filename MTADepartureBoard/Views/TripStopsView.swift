@@ -73,6 +73,12 @@ struct TripStopsView: View {
                          : "to \(departure.destination)")
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.white)
+                    if departure.isExpress {
+                        Text("Express")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .fixedSize()
+                    }
                     Text(target.feed.direction.label)
                         .font(.caption)
                         .foregroundStyle(.gray)

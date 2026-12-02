@@ -69,6 +69,7 @@ struct MTAFeedService {
                     destination: lastStopName(for: trip, line: feed.line),
                     minutes: Int(seconds / 60.0),
                     arrivalDate: Date(timeIntervalSince1970: Double(arrivalTime)),
+                    routeId: trip.trip.routeID,
                     tripId: trip.trip.tripID,
                     remainingStops: remainingStops(of: trip, after: index, line: feed.line)
                 ))

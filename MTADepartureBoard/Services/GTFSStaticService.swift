@@ -175,7 +175,8 @@ actor GTFSStaticService {
             } else {
                 prefix = stopId
             }
-            result[prefix, default: []].insert(routeId)
+            let line = Departure.expressBaseLine(for: routeId) ?? routeId
+            result[prefix, default: []].insert(line)
         }
 
         return result
