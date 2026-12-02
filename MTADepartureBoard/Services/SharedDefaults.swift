@@ -42,6 +42,10 @@ struct CachedDeparture: Codable, Hashable, Identifiable {
     let line: String
     let destination: String
     let arrivalTime: Date
+    // Optional so widgets can still read departures cached by an older app version.
+    let routeId: String?
+
+    var isExpress: Bool { Departure.expressBaseLine(for: routeId) != nil }
 
     var minutes: Int {
         max(0, Int(arrivalTime.timeIntervalSinceNow / 60))
@@ -50,6 +54,7 @@ struct CachedDeparture: Codable, Hashable, Identifiable {
     init(from departure: Departure, now: Date = Date()) {
         self.id = departure.id
         self.line = departure.line
+        self.routeId = departure.routeId
         self.destination = departure.destination
         self.arrivalTime = departure.arrivalDate
     }

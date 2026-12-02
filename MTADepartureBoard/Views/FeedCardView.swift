@@ -99,6 +99,13 @@ struct DepartureRow: View {
 
     var body: some View {
         HStack {
+            if departure.isExpress {
+                Text("Express")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .fixedSize()
+            }
+
             if !departure.destination.isEmpty {
                 Text(departure.destination)
                     .font(.subheadline)
